@@ -1,7 +1,13 @@
 import { useRef } from 'react';
 import './card-style.css';
 import star from '../../assets/star.png';
+import cardIllustration from '../../assets/TGC-Builder-cover.jpg';
 import Dialog from '../Name-Dialog';
+
+const cardName = '';
+const cardIllustrationUrl = '';
+const cardAtk = 2500;
+const cardDef = 1000;
 
 function Card() {
     const nameRef = useRef(null);
@@ -17,7 +23,7 @@ function Card() {
                 <div className="card-info">
                     {/* Nome do card */}
                     <button onClick={openNameChanger}>
-                        <p>Nome</p>
+                        <p>{cardName ? cardName : 'Nome'}</p>
                     </button>
 
                     <Dialog ref={nameRef} />
@@ -34,7 +40,14 @@ function Card() {
 
                 {/* Ilustração do card */}
                 <button className="card-illustration">
-                    <img src="" alt="" />
+                    <img
+                        src={
+                            cardIllustrationUrl
+                                ? cardIllustrationUrl
+                                : cardIllustration
+                        }
+                        alt=""
+                    />
                 </button>
 
                 {/* Efeitos do card */}
@@ -42,9 +55,9 @@ function Card() {
 
                 {/* Ataque e defesa do card */}
                 <button className="card-attributes">
-                    <p>1000ATK</p>
+                    <p>{cardAtk}ATK</p>
                     <p>/</p>
-                    <p>1500DEF</p>
+                    <p>{cardDef}DEF</p>
                 </button>
             </div>
         </>
