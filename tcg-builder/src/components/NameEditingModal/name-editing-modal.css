@@ -1,0 +1,60 @@
+.name-editing-modal {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+    position: fixed;
+    top: 280px;
+    left: 820px;
+    width: 400px;
+    padding: 12px;
+    background-color: #202020af;
+    backdrop-filter: blur(20px);
+    border: none;
+    border-radius: 10px;
+    box-shadow: 1px 2px 4px #222222;
+}
+
+.name-editing-modal-close-btn-container {
+    display: flex;
+    justify-content: right;
+    width: 100%;
+
+    .name-editing-modal-close-btn {
+        width: auto;
+        height: auto;
+        font-size: 14px;
+        margin: 2px 8px 0 0;
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+    }
+}
+
+.name-editing-modal-input {
+    width: 75%;
+    height: 32px;
+    border: none;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.name-editing-modal-confirm-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    height: 40px;
+    font-size: 17px;
+    text-align: center;
+    border: none;
+    border-radius: 20px;
+    background-color: #303030;
+    cursor: pointer;
+    transition: 0.1s ease-in-out;
+}
+
+.name-editing-modal-confirm-btn:hover {
+    background-color: #242424;
+}

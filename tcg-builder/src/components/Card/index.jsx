@@ -1,20 +1,18 @@
-import { useRef } from 'react';
 import './card-style.css';
+import { useState } from 'react';
 import star from '../../assets/star.png';
 import cardIllustration from '../../assets/TGC-Builder-cover.jpg';
-import Dialog from '../Name-Dialog';
-
-const cardName = '';
-const cardIllustrationUrl = '';
-const cardAtk = 2500;
-const cardDef = 1000;
+import { NameEditingModal } from '../NameEditingModal';
 
 function Card() {
-    const nameRef = useRef(null);
+    const [cardName, setCardName] = useState('');
+    const [cardRating, setCardRating] = useState(0);
+    const [cardIllustrationUrl, setCardIllustrationUrl] = useState('');
+    const [cardEffects, setCardEffects] = useState('');
+    const [cardAtk, setCardAtk] = useState(0);
+    const [cardDef, setCardDef] = useState(0);
 
-    const openNameChanger = () => {
-        nameRef.current.showModal();
-    };
+    const [isNameModalOpen, setIsNameModalOpen] = useState(false);
 
     return (
         <>
@@ -22,15 +20,22 @@ function Card() {
                 {/* Nome e ranking do card */}
                 <div className="card-info">
                     {/* Nome do card */}
-                    <button onClick={openNameChanger}>
+                    <button
+                        className="card-name"
+                        onClick={() => setIsNameModalOpen(true)}
+                    >
                         <p>{cardName ? cardName : 'Nome'}</p>
                     </button>
 
-                    <Dialog ref={nameRef} />
+                    {isNameModalOpen && (
+                        <NameEditingModal
+                            onClose={() => setIsNameModalOpen(false)}
+                        />
+                    )}
 
                     {/* Ranking do card */}
                     <button className="card-ranking">
-                        <p>7</p>
+                        <p>{cardRating ? cardRating : 0}</p>
                         <img
                             src={star}
                             alt="Estrela indicativa de nível da carta"
@@ -51,13 +56,15 @@ function Card() {
                 </button>
 
                 {/* Efeitos do card */}
-                <button className="card-effects"></button>
+                <button className="card-effects">
+                    <p>{cardEffects ? cardEffects : 'Efeitos'}</p>
+                </button>
 
                 {/* Ataque e defesa do card */}
                 <button className="card-attributes">
-                    <p>{cardAtk}ATK</p>
+                    <p>{cardAtk !== '' ? cardAtk : '0000'}ATK</p>
                     <p>/</p>
-                    <p>{cardDef}DEF</p>
+                    <p>{cardDef !== '' ? cardDef : '0000'}DEF</p>
                 </button>
             </div>
         </>
