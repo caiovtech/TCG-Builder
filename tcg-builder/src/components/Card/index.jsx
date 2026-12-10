@@ -1,4 +1,4 @@
-import './card-style.css';
+import styles from './card-style.module.css';
 import { useState } from 'react';
 import star from '../../assets/star.png';
 import cardIllustration from '../../assets/TGC-Builder-cover.jpg';
@@ -16,12 +16,12 @@ function Card() {
 
     return (
         <>
-            <div className="card-container">
+            <div className={styles['card-container']}>
                 {/* Nome e ranking do card */}
-                <div className="card-info">
+                <div className={styles['card-info']}>
                     {/* Nome do card */}
                     <button
-                        className="card-name"
+                        className={styles['card-name']}
                         onClick={() => setIsNameModalOpen(true)}
                     >
                         <p>{cardName ? cardName : 'Nome'}</p>
@@ -34,7 +34,7 @@ function Card() {
                     )}
 
                     {/* Ranking do card */}
-                    <button className="card-ranking">
+                    <button className={styles['card-ranking']}>
                         <p>{cardRating ? cardRating : 0}</p>
                         <img
                             src={star}
@@ -44,7 +44,7 @@ function Card() {
                 </div>
 
                 {/* Ilustração do card */}
-                <button className="card-illustration">
+                <button className={styles['card-illustration']}>
                     <img
                         src={
                             cardIllustrationUrl
@@ -56,12 +56,12 @@ function Card() {
                 </button>
 
                 {/* Efeitos do card */}
-                <button className="card-effects">
+                <button className={styles['card-effects']}>
                     <p>{cardEffects ? cardEffects : 'Efeitos'}</p>
                 </button>
 
                 {/* Ataque e defesa do card */}
-                <button className="card-attributes">
+                <button className={styles['card-attributes']}>
                     <p>{cardAtk !== '' ? cardAtk : '0000'}ATK</p>
                     <p>/</p>
                     <p>{cardDef !== '' ? cardDef : '0000'}DEF</p>
